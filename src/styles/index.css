@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --surface-card: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent: #1d9bf0;
+    --accent-hover: #1a8cd8;
+    --brand-navy: #101b36;
+    --brand-gold: #e8b96a;
+  }
+
+  .dark {
+    --bg-primary: #000000;
+    --bg-secondary: #0f172a;
+    --surface-card: #090d16;
+    --border-color: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #1d9bf0;
+    --accent-hover: #1a8cd8;
+    --brand-navy: #101b36;
+    --brand-gold: #e8b96a;
+  }
+
+  .dim {
+    --bg-primary: #15202b;
+    --bg-secondary: #192734;
+    --surface-card: #1e2d3d;
+    --border-color: #38444d;
+    --text-main: #f8fafc;
+    --text-muted: #8899a6;
+    --accent: #1d9bf0;
+    --accent-hover: #1a8cd8;
+    --brand-navy: #101b36;
+    --brand-gold: #e8b96a;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Complete no-scrollbar utility across all browsers and devices */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom interactive scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Sleek modal dark scrollbar matching Image 1 */
+.custom-modal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-modal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-modal-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 9999px;
+}
+.custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Subtle button press micro-interaction */
+.btn-press {
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Safe bottom inset for iOS/PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 1rem);
+}

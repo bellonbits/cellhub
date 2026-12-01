@@ -1,0 +1,321 @@
+export const IMAGES = {
+      avatar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='avbg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%231E2D52'/><stop offset='100%25' stop-color='%23101B36'/></linearGradient></defs><rect width='120' height='120' rx='60' fill='url(%23avbg)'/><circle cx='60' cy='46' r='22' fill='%23E8B96A'/><path d='M24 104c0-20 16-34 36-34s36 14 36 34' fill='%235478D8'/></svg>",
+      banner: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'><defs><linearGradient id='bng' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23101B36'/><stop offset='50%25' stop-color='%231A2B56'/><stop offset='100%25' stop-color='%230D152A'/></linearGradient><linearGradient id='goldg' x1='0%25' y1='0%25' x2='100%25' y2='0%25'><stop offset='0%25' stop-color='%23E8B96A' stop-opacity='0.8'/><stop offset='100%25' stop-color='%235478D8' stop-opacity='0.8'/></linearGradient></defs><rect width='1200' height='400' fill='url(%23bng)'/><circle cx='600' cy='200' r='180' fill='none' stroke='url(%23goldg)' stroke-width='1.5' opacity='0.3'/><circle cx='600' cy='200' r='260' fill='none' stroke='url(%23goldg)' stroke-width='1' opacity='0.15'/><path d='M600 80v240M460 160h280' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' opacity='0.65'/><circle cx='600' cy='200' r='8' fill='%23E8B96A'/><text x='600' y='360' text-anchor='middle' fill='%23E8B96A' font-family='-apple-system, sans-serif' font-size='20' font-weight='700' letter-spacing='4'>FAITH FIRST · PEOPLE ALWAYS · COMMUNITY EVERYWHERE</text></svg>",
+      logo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='chg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23101B36'/><stop offset='100%25' stop-color='%235478D8'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23chg)'/><circle cx='50' cy='50' r='32' fill='none' stroke='%23E8B96A' stroke-width='3' opacity='0.4'/><path d='M50 20v60M30 38h40' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/><circle cx='50' cy='50' r='6' fill='%23E8B96A'/></svg>",
+      cellStudy: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='csg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%231E293B'/><stop offset='100%25' stop-color='%230F172A'/></linearGradient></defs><rect width='800' height='450' fill='url(%23csg)'/><circle cx='400' cy='180' r='80' fill='%235478D8' opacity='0.2'/><path d='M340 160c20-15 45-15 60 5 15-20 40-20 60-5v75c-20-15-45-15-60 5-15-20-40-20-60-5z' fill='none' stroke='%23E8B96A' stroke-width='4'/><line x1='400' y1='165' x2='400' y2='240' stroke='%23E8B96A' stroke-width='3'/><text x='400' y='320' text-anchor='middle' fill='%23ffffff' font-family='-apple-system, sans-serif' font-size='24' font-weight='bold'>Campus Salt &amp; Light</text><text x='400' y='355' text-anchor='middle' fill='%2394A3B8' font-family='-apple-system, sans-serif' font-size='16'>Youth &amp; Evangelism Fellowship</text></svg>",
+      worship: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='wsg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23311042'/><stop offset='100%25' stop-color='%23101B36'/></linearGradient></defs><rect width='800' height='450' fill='url(%23wsg)'/><circle cx='400' cy='180' r='90' fill='%23E8B96A' opacity='0.15'/><path d='M400 100v160M320 150h160' stroke='%23E8B96A' stroke-width='5' stroke-linecap='round'/><text x='400' y='320' text-anchor='middle' fill='%23ffffff' font-family='-apple-system, sans-serif' font-size='24' font-weight='bold'>Marketplace Believers</text><text x='400' y='355' text-anchor='middle' fill='%23CBD5E1' font-family='-apple-system, sans-serif' font-size='16'>Living the Gospel in the City</text></svg>",
+      campus: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='cpg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23064E3B'/><stop offset='100%25' stop-color='%23062C22'/></linearGradient></defs><rect width='800' height='450' fill='url(%23cpg)'/><circle cx='400' cy='180' r='80' fill='%2310B981' opacity='0.2'/><path d='M400 110l45 40h-90zM365 150h70v80h-70z' fill='none' stroke='%2334D399' stroke-width='4'/><text x='400' y='320' text-anchor='middle' fill='%23ffffff' font-family='-apple-system, sans-serif' font-size='24' font-weight='bold'>Prayer &amp; Outreach</text><text x='400' y='355' text-anchor='middle' fill='%23A7F3D0' font-family='-apple-system, sans-serif' font-size='16'>University &amp; Community Missions</text></svg>"
+    };
+
+export const KNOWN_ACCOUNTS = {
+      gatitudev: {
+        name: 'gatitudev',
+        handle: '@gatitu_mwangi',
+        bio: 'DATA ENGINEERING || AI/ANALYST || Economist || Educator',
+        location: 'Nairobi, Kenya',
+        website: 'gatitudev.netlify.app',
+        joined: 'October 2022',
+        birthDate: 'November 10, 2001',
+        born: 'November 10',
+        workExperience: '',
+        following: 185,
+        followers: 420,
+        verified: true,
+        isMinorSafeMode: false,
+        consentMessaging: true,
+        notifPrayers: true,
+        notifCells: true,
+        avatar: IMAGES.avatar,
+        banner: IMAGES.banner
+      },
+      gracew: {
+        name: 'Grace Wanjiku',
+        handle: '@gracew',
+        bio: 'Fellow believer on CellHub sharing prayer requests & campus fellowship. Walking with Jesus daily.',
+        location: 'Nairobi, Kenya',
+        website: 'cellhub.org/gracew',
+        joined: 'January 2023',
+        birthDate: 'August 14, 2002',
+        born: 'August 14',
+        workExperience: 'Campus Ministry Coordinator',
+        following: 210,
+        followers: 840,
+        verified: true,
+        isMinorSafeMode: false,
+        consentMessaging: true,
+        notifPrayers: true,
+        notifCells: true,
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
+        banner: IMAGES.banner
+      },
+      jordan: {
+        name: 'Jordan',
+        handle: '@jordan',
+        bio: 'Financial Analyst walking faithfully in the marketplace, studying Proverbs and committed to prayer.',
+        location: 'Nairobi, Kenya',
+        website: '',
+        joined: 'March 2023',
+        birthDate: 'May 3, 2000',
+        born: 'May 3',
+        workExperience: 'Financial Analyst',
+        following: 95,
+        followers: 310,
+        verified: false,
+        isMinorSafeMode: false,
+        consentMessaging: true,
+        notifPrayers: true,
+        notifCells: true,
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+        banner: IMAGES.banner
+      },
+      caleb: {
+        name: 'Caleb',
+        handle: '@caleb',
+        bio: 'Tech enthusiast who loves Jesus. Leading Romans & Gospels Bible studies weekly.',
+        location: 'Nairobi, Kenya',
+        website: '',
+        joined: 'November 2022',
+        birthDate: 'July 19, 1999',
+        born: 'July 19',
+        workExperience: 'Data Engineer',
+        following: 140,
+        followers: 520,
+        verified: false,
+        isMinorSafeMode: false,
+        consentMessaging: true,
+        notifPrayers: true,
+        notifCells: true,
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        banner: IMAGES.banner
+      }
+    };
+
+export const DEFAULT_DATA = {
+      isLoggedIn: false,
+      guestExploreMode: false,
+      view: 'home',
+      feedFilter: 'For you',
+      homeTabs: ['For you', 'Following', 'Scripture', 'Prayer', 'Testimonies', 'Cells', 'Worship'],
+      searchQuery: '',
+      postPageSize: 5,
+      activeCellId: null,
+      cellFilter: 'All',
+      connectGoal: 'All',
+      connectIdx: 0,
+      wordTab: 'Devotional',
+      prayerVisibilityFilter: 'All',
+      activeChatId: null,
+      profileTab: 'Posts',
+      theme: 'light',
+      loading: false,
+      user: {
+        name: 'gatitudev',
+        handle: '@gatitu_mwangi',
+        bio: 'DATA ENGINEERING || AI/ANALYST || Economist || Educator',
+        location: 'Nairobi, Kenya',
+        website: 'gatitudev.netlify.app',
+        joined: 'October 2022',
+        birthDate: 'November 10, 2001',
+        born: 'November 10',
+        workExperience: '',
+        following: 0,
+        followers: 0,
+        verified: true,
+        isMinorSafeMode: false,
+        consentMessaging: true,
+        notifPrayers: true,
+        notifCells: true,
+        avatar: IMAGES.avatar,
+        banner: IMAGES.banner,
+        logo: IMAGES.logo
+      },
+      blockedHandles: [],
+      stories: [],
+      posts: [],
+      cells: [
+        {
+          id: 'cell1',
+          name: 'Nairobi Marketplace Believers',
+          privacy: 'Public',
+          interest: 'Career & Faith',
+          location: 'Nairobi, Kenya',
+          cover: IMAGES.cellStudy,
+          schedule: 'Wednesdays · 7:00 PM EAT',
+          membersCount: 148,
+          joined: true,
+          attendingNext: false,
+          leaders: ['Peter Gatitu (Leader)', 'Grace Wanjiku (Asst. Leader)'],
+          description: 'Young Christian professionals, engineers, and creatives living out the Gospel in the marketplace.',
+          announcements: ['This Wednesday: Studying Daniel 6 on integrity at work.']
+        },
+        {
+          id: 'cell2',
+          name: 'Upper Room Worship & Word',
+          privacy: 'Private',
+          interest: 'Worship & Intercession',
+          location: 'Westlands, Nairobi',
+          cover: IMAGES.worship,
+          schedule: 'Thursdays · 7:30 PM EAT',
+          membersCount: 84,
+          joined: true,
+          attendingNext: true,
+          leaders: ['Caleb Ochieng (Leader)', 'Joy Njeri (Worship Lead)'],
+          description: 'A tight-knit prayer and worship cell pursuing deeper intimacy with Jesus through scripture and song.',
+          announcements: ['Acoustic worship night rehearsal starts at 6:30 PM.']
+        },
+        {
+          id: 'cell3',
+          name: 'Campus Salt & Light Fellowship',
+          privacy: 'Invite-Only',
+          interest: 'Campus Ministry',
+          location: 'University Way, Nairobi',
+          cover: IMAGES.campus,
+          schedule: 'Tuesdays · 5:00 PM EAT',
+          membersCount: 62,
+          joined: false,
+          attendingNext: false,
+          leaders: ['Daniel Otieno (Leader)', 'Faith Chebet (Asst. Leader)'],
+          description: 'University students encouraging each other in purity, apologetics, and bold campus evangelism.',
+          announcements: ['New semester outreach planning meeting this Saturday!']
+        }
+      ],
+      connectProfiles: [
+        {
+          id: 'cp1',
+          name: 'Jordan',
+          age: 23,
+          city: '2mi',
+          height: "5' 3\"",
+          goal: 'Prayer & Faith Walk',
+          role: 'Financial Analyst',
+          church: 'Northeastern',
+          interests: ['Intercession', 'Youth Cell', 'Psalms', 'Financial Stewardship'],
+          bio: 'Passionate about walking faithfully in the marketplace, studying Proverbs, and building intentional prayer habits with fellow believers.',
+          verse: 'Proverbs 3:5-6',
+          photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+          avatar: IMAGES.avatar
+        },
+        {
+          id: 'cp2',
+          name: 'Caleb',
+          age: 24,
+          city: '3mi',
+          height: "5' 11\"",
+          goal: 'Bible Study Partner',
+          role: 'Data Engineer',
+          church: 'Univ. of Nairobi',
+          interests: ['Worship Guitar', 'Gospel of John', 'AI & Ethics', 'Outreach'],
+          bio: 'Tech enthusiast who loves Jesus. Looking for brothers and sisters to dig deep into Romans and the Gospels weekly.',
+          verse: 'Romans 8:28',
+          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+          avatar: IMAGES.avatar
+        },
+        {
+          id: 'cp3',
+          name: 'Joy',
+          age: 22,
+          city: '1mi',
+          height: "5' 5\"",
+          goal: 'Accountability & Prayer',
+          role: 'Economics Student',
+          church: 'Strathmore Believers',
+          interests: ['Devotionals', 'Praise & Worship', 'Book Club', 'Volunteering'],
+          bio: 'Committed to daily quiet time and spiritual growth. Seeking a faithful sister for weekly prayer check-ins.',
+          verse: 'Philippians 4:6-7',
+          photo: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+          avatar: IMAGES.avatar
+        },
+        {
+          id: 'cp4',
+          name: 'David',
+          age: 25,
+          city: '4mi',
+          height: "6' 1\"",
+          goal: 'Cell Fellowship & Leadership',
+          role: 'Software Architect',
+          church: 'CITAM Valley Road',
+          interests: ['Apologetics', 'Campus Mentorship', 'Basketball', 'Theology'],
+          bio: 'Serving in young adult ministry. Eager to connect with other Christian leaders who want to disciple this generation.',
+          verse: '1 Timothy 4:12',
+          photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
+          avatar: IMAGES.avatar
+        },
+        {
+          id: 'cp5',
+          name: 'Sarah',
+          age: 23,
+          city: '2mi',
+          height: "5' 6\"",
+          goal: 'Music & Worship Cell',
+          role: 'Creative Designer',
+          church: 'Mavuno Hill City',
+          interests: ['Acoustic Worship', 'Creative Arts', 'Outreach', 'Evangelism'],
+          bio: 'Worship singer and creative. Excited to fellowship with believers passionate about Christ-centered art and music.',
+          verse: 'Psalm 100:2',
+          photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
+          avatar: IMAGES.avatar
+        }
+      ],
+      readingJourneys: [
+        { id: 'rj1', title: 'Psalms of Peace', days: 7, completedDays: [1, 2, 3, 4], theme: 'Anxiety, Trust & Rest in God' },
+        { id: 'rj2', title: 'Gospel of John: Light of the World', days: 10, completedDays: [1, 2], theme: 'Identity in Christ' },
+        { id: 'rj3', title: 'Romans 8 Deep Dive', days: 5, completedDays: [1, 2, 3, 4, 5], theme: 'Life in the Spirit' }
+      ],
+      liveSessions: [
+        { id: 'ls1', title: 'Thursday Night Acoustic Worship & Prayer', host: 'Upper Room Cell', viewers: 142, live: true, cover: IMAGES.worship, verse: 'Psalm 100:4' },
+        { id: 'ls2', title: 'Young Adults Q&A: Faith, Career & Purpose', host: 'Nairobi Marketplace Believers', viewers: 0, live: false, scheduled: 'Tomorrow · 8:00 PM EAT', cover: IMAGES.cellStudy, verse: 'Colossians 3:23' }
+      ],
+      liveChat: [],
+      events: [
+        { id: 'ev1', title: 'Nairobi Youth Worship & Revival Night', type: 'Worship Event', date: 'Sat, Nov 28 · 6:00 PM EAT', location: 'Uhuru Gardens Pavilion, Nairobi', attendees: 312, going: true },
+        { id: 'ev2', title: 'Kibera Children’s Home Outreach & Food Drive', type: 'Volunteering & Outreach', date: 'Sat, Dec 5 · 9:00 AM EAT', location: 'Kibera Community Centre', attendees: 48, going: false },
+        { id: 'ev3', title: 'East Africa Christian Tech & Creators Summit', type: 'Conference', date: 'Fri, Dec 11 · 2:00 PM EAT', location: 'iHub / Kilimani, Nairobi', attendees: 129, going: false }
+      ],
+      chats: [
+        {
+          id: 'ch_jordan',
+          name: 'Jordan',
+          handle: '@jordan',
+          accepted: true,
+          color: '#5478D8',
+          initials: 'JO',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+          messages: [
+            { from: 'them', text: 'Grace and peace brother! Saw we connected on CellHub Connect. Looking forward to praying together and walking in fellowship!', time: '10:14 AM' },
+            { from: 'me', text: 'Hi Jordan! Looking forward to fellowship and praying together!', time: '10:20 AM' },
+            { from: 'them', text: 'Praise God! Let’s keep each other accountable in daily scripture reading. How was your quiet time this morning?', time: '10:22 AM' }
+          ]
+        },
+        {
+          id: 'ch_grace',
+          name: 'Grace Wanjiku',
+          handle: '@gracew',
+          verified: true,
+          accepted: true,
+          color: '#10B981',
+          initials: 'GW',
+          avatar: IMAGES.avatar,
+          messages: [
+            { from: 'them', text: 'Please join us in praying for our university campus outreach this Friday. Praying that hearts will be open to hear the good news of Jesus Christ!', time: 'Yesterday' },
+            { from: 'me', text: 'Amen! Standing in prayer with you Grace. May the Holy Spirit move powerfully.', time: 'Yesterday' }
+          ]
+        },
+        {
+          id: 'ch_caleb',
+          name: 'Caleb',
+          handle: '@caleb',
+          accepted: true,
+          color: '#6366F1',
+          initials: 'CA',
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+          messages: [
+            { from: 'them', text: 'Hey bro, are we still meeting this Wednesday at 7 PM for the Romans 8 study?', time: '2d ago' },
+            { from: 'me', text: 'Yes Caleb, counting down! Preparing notes on verses 28-30.', time: '2d ago' }
+          ]
+        }
+      ],
+      grokMessages: [],
+      companionMessages: [
+        { role: 'assistant', text: 'Grace and peace, @gatitu_mwangi! I\'m your CellHub AI Faith Companion. Ask me for a scripture reflection, a prayer prompt, or study notes on any Bible passage.' }
+      ]
+    };

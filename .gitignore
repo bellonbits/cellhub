@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+cellhub-api/node_modules/
+
+# Build outputs
+dist/
+cellhub-api/dist/
+.vite/
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+cellhub-api/.env
+cellhub-api/.env.*
+!cellhub-api/.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/

@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # PostgreSQL Primary Database
+  # ==========================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: cellhub_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cellhub_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cellhub_secret_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-cellhub_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cellhub_user} -d ${POSTGRES_DB:-cellhub_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ==========================================
+  # Redis: Sessions, Ephemeral Cache & Rate Limits
+  # ==========================================
+  redis:
+    image: redis:7-alpine
+    container_name: cellhub_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-cellhub_redis_pass}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-cellhub_redis_pass}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ==========================================
+  # MinIO S3-Compatible Storage
+  # ==========================================
+  minio:
+    image: minio/minio:RELEASE.2024-05-10T01-41-38Z
+    container_name: cellhub_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-cellhub-access}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-cellhub-secret-key-1234}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  # ==========================================
+  # CELLHUB NestJS Backend API
+  # ==========================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cellhub_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-cellhub_user}:${POSTGRES_PASSWORD:-cellhub_secret_pass}@postgres:5432/${POSTGRES_DB:-cellhub_db}?schema=public
+      REDIS_URL: redis://:${REDIS_PASSWORD:-cellhub_redis_pass}@redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:-cellhub_session_master_secret_32bytes_long!}
+      CSRF_SECRET: ${CSRF_SECRET:-cellhub_csrf_master_secret_32bytes_long!}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:-cellhub_mfa_encryption_key_32bytes!}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: cellhub-media
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-cellhub-access}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-cellhub-secret-key-1234}
+      S3_REGION: us-east-1
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
